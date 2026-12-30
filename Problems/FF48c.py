@@ -10,15 +10,12 @@ interval_start = 0
 
 imb = 100
 
-# 当前 FF25.py 所在文件夹，也就是 Problems 文件夹
 THIS_DIR = Path(__file__).resolve().parent
 
-# 对应你图片中的位置：
-# Problems/ff_benchmark_data/FF25/FF25_stats.pkl
 STATS_PATH = THIS_DIR / "ff_benchmark_data" / "FF48" / "FF48_stats.pkl"
 
 if not STATS_PATH.exists():
-    raise FileNotFoundError(f"Cannot find FF25 data file:\n{STATS_PATH}")
+    raise FileNotFoundError(f"Cannot find FF48 data file:\n{STATS_PATH}")
 
 stats = pd.read_pickle(STATS_PATH)
 
@@ -42,5 +39,3 @@ def Ifindomain(x):
             A = False
             break
     return A
-
-# print(Val(np.ones(48)))
